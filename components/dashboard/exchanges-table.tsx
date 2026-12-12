@@ -26,7 +26,7 @@ import {
 import {
   DOMAIN_LABELS,
   STATUS_LABELS,
-  exchanges,
+  type Exchange,
   type ExchangeStatus,
 } from "@/lib/dashboard-data"
 
@@ -56,7 +56,7 @@ function formatDate(iso: string) {
   })
 }
 
-export function ExchangesTable() {
+export function ExchangesTable({ exchanges }: { exchanges: Exchange[] }) {
   const [query, setQuery] = useState("")
   const [status, setStatus] = useState<string>("all")
   const [page, setPage] = useState(0)
@@ -72,7 +72,7 @@ export function ExchangesTable() {
         e.destination.toLowerCase().includes(q)
       )
     })
-  }, [query, status])
+  }, [exchanges, query, status])
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const currentPage = Math.min(page, pageCount - 1)
